@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rank One: study and growth tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f8;--card:#fff;--ink:#14263d;--mute:#5a6b80;--line:#c9d6e4;--accent:#1f5fbf;--hi:#ffd84d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a2a;--card:#172538;--ink:#e8eef7;--mute:#9db0c8;--line:#2d425e;--accent:#7fb0ff;--hi:#8a6d00;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header,nav{max-width:760px;margin:auto;padding:12px 16px}
+h1{margin:0;font-size:2rem}
+#quote{background:var(--hi);padding:10px 14px;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;background:var(--bg)}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;max-width:100%}
+button{cursor:pointer}
+nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{margin:0 0 4px;font-size:1.15rem}
+p{margin:0 0 8px;color:var(--mute)}
+form{display:flex;flex-wrap:wrap;gap:6px}
+form input{flex:1 1 140px}
+ul{list-style:none;padding:0;margin:10px 0 0}
+li{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+li div{flex:1;overflow-wrap:anywhere}
+li small{display:block;color:var(--mute)}
+li.done b{text-decoration:line-through;color:var(--mute)}
+input[type=checkbox]{width:22px;height:22px}
+progress{width:100%;accent-color:var(--accent)}
+body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;background-attachment:fixed}
+h1,h2,.big{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+h1{font-size:2.8rem;line-height:1.1}
+#quote{border-radius:4px 14px 4px 14px;transform:rotate(-.6deg)}
+section{box-shadow:5px 5px 0 var(--line);border:2px solid var(--ink)}
+nav button{border-radius:20px}
+form button{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}
+.big{font-size:3.5rem;font-weight:800;color:var(--accent)}
+.bar{height:16px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.chart{display:flex;gap:6px;align-items:flex-end;height:170px;text-align:center;font-size:.8rem}
+.chart div{flex:1}
+.chart i{display:block;background:var(--accent);border-radius:5px 5px 0 0}
+body{background:linear-gradient(160deg,#e0e7ff,#fce7f3 45%,#d1fae5);background-attachment:fixed}
+section{background:var(--card);border:0;border-top:6px solid var(--accent);box-shadow:0 8px 22px #1e1b4b22}
+section:nth-of-type(3n+2){border-top-color:#db2777}
+section:nth-of-type(3n){border-top-color:#059669}
+nav{background:transparent;backdrop-filter:blur(8px)}
+#quote{background:linear-gradient(90deg,#4338ca,#be185d);color:#fff;transform:none;cursor:pointer}
+.co{display:flex;flex-wrap:wrap;gap:8px}
+.co span{padding:6px 14px;border-radius:20px;color:#fff;font-weight:700}
+@media(prefers-color-scheme:dark){body{background:linear-gradient(160deg,#1e1b4b,#3b1334 45%,#052e2b)}}
+</style>
+</head>
+<body>
+<header><h1>Rank One</h1><p id="count"></p><svg viewBox="0 0 600 200" role="img" aria-label="Books, an AI and ML engineer in an office with a laptop, a city window and a neural network board" style="width:100%;height:auto;background:#14263d;border-radius:16px;margin:10px 0"><rect x="20" y="14" width="150" height="76" rx="6" fill="#8fd0ff"/><rect x="30" y="52" width="24" height="38" fill="#3b5b86"/><rect x="60" y="34" width="24" height="56" fill="#3b5b86"/><rect x="92" y="60" width="24" height="30" fill="#3b5b86"/><rect x="122" y="44" width="24" height="46" fill="#3b5b86"/><path d="M95 14v76M20 52h150" stroke="#fff" stroke-width="3"/><rect x="410" y="18" width="180" height="146" rx="8" fill="#20375a" stroke="#c9d6e4" stroke-width="4"/><path d="M192 190l-8-32h34l-8 32z" fill="#e8604c"/><path d="M201 158q-30-20-18-48q22 14 18 48q-2-36 20-44q8 28-20 44" fill="#2a9d6f"/><rect x="396" y="168" width="20" height="22" rx="3" fill="#fff"/><rect x="20" y="168" width="130" height="22" rx="4" fill="#1f5fbf"/><rect x="32" y="173" width="8" height="12" fill="#fff"/><rect x="30" y="146" width="115" height="22" rx="4" fill="#e8604c"/><rect x="42" y="151" width="8" height="12" fill="#fff"/><rect x="24" y="124" width="120" height="22" rx="4" fill="#2a9d6f"/><rect x="36" y="129" width="8" height="12" fill="#fff"/><rect x="36" y="102" width="100" height="22" rx="4" fill="#f2b705"/><rect x="48" y="107" width="8" height="12" fill="#fff"/><path d="M430 40L500 65" stroke="#7fb0ff" stroke-width="2"/><path d="M430 40L500 115" stroke="#7fb0ff" stroke-width="2"/><path d="M430 90L500 65" stroke="#7fb0ff" stroke-width="2"/><path d="M430 90L500 115" stroke="#7fb0ff" stroke-width="2"/><path d="M430 140L500 65" stroke="#7fb0ff" stroke-width="2"/><path d="M430 140L500 115" stroke="#7fb0ff" stroke-width="2"/><path d="M500 65L570 90" stroke="#7fb0ff" stroke-width="2"/><path d="M500 115L570 90" stroke="#7fb0ff" stroke-width="2"/><circle cx="430" cy="40" r="11" fill="#ffd84d"/><circle cx="430" cy="90" r="11" fill="#ffd84d"/><circle cx="430" cy="140" r="11" fill="#ffd84d"/><circle cx="500" cy="65" r="11" fill="#ffd84d"/><circle cx="500" cy="115" r="11" fill="#ffd84d"/><circle cx="570" cy="90" r="11" fill="#ffd84d"/>
+<path d="M215 190v-45q0-40 50-40t50 40v45z" fill="#7b61ff"/><circle cx="265" cy="72" r="30" fill="#c98e65"/><path d="M234 72q0-38 35-36t28 34q-25-4-35-18-8 16-28 20z" fill="#222"/>
+<g fill="none" stroke="#222" stroke-width="3"><circle cx="254" cy="76" r="8"/><circle cx="278" cy="76" r="8"/><path d="M262 76h8"/></g><path d="M257 90q9 7 18 0" fill="none" stroke="#222" stroke-width="3"/>
+<path d="M290 190l20-65h85l-20 65z" fill="#c9d6e4"/><text x="342" y="165" text-anchor="middle" font-size="22" font-weight="700" fill="#14263d">AI ML</text><path d="M0 194h600" stroke="#c9d6e4" stroke-width="10"/></svg><div id="quote"></div></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+const KEY='rankone';
+let db={};try{db=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Could not save. Check browser storage settings.')}};
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
+const L=['Low','Medium','High'];
+// id: [tab, title, hint, fields, checkbox]
+const S={
+task:['Today','Daily tasks','Write today’s work and tick it when done.',['Task'],1],
+time:['Today','Where my time went','Log it yourself (check Digital Wellbeing on your phone).',['Activity (reels, study…)','Minutes#']],
+study:['Sem 4','Learned and to learn','Press Revised after each revision: it returns in 1, 3, 7, then 15 days.',['Subject','Topic',['To learn','Learned']]],
+prac:['Sem 4','Practice scenarios','Exam questions and problems to solve without notes.',['Question or scenario','Subject'],1],
+skill:['Skills','Market demand and competition','Check job listings and update these yourself.',['Skill',L.map(x=>x+' demand'),L.map(x=>x+' competition')]],
+health:['Health','Health check','One entry a day.',['Sleep hours#','Water glasses#','Exercise minutes#']],
+friend:['Inspire','Friends who are growing','Their progress is a map, not a scoreboard.',['Friend','Where (IIT Bombay, American CA…)','What I can learn from them']],
+saif:['Inspire','Learning from Saif','What he knows, and how I will prove I can help his team.',['Saif’s skill or advice','My next step'],1],
+proj:['Projects','Projects made without AI','Add only what you built yourself, without AI tools.',['Project name','What I learned']],
+goal:['Hackathon','January hackathon, Borivali','Get ready step by step.',['Preparation step','Deadline@'],1]
+};
+db.goal??=['Ask Saif what his team needs','Pick a problem statement','Build a working demo','Prepare a 3 minute pitch'].map(t=>({v:[t,''],t:day()}));
+const Q=['Your dream company hires skills. Build one today.','First in class starts with first page today.','Every great engineer once wrote a broken program.','Compare to learn, never to feel small.','Beat yesterday’s you first. The class rank follows.','One topic understood today is one less fear in the exam.','Reels will wait. Your Sem 4 will not.','Ask one good question today.','Small tasks, ticked daily, become big results.','Show Saif what you built, not only what you want.','Rest well. A tired mind revises slowly.'];
+let tab='Today';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function field(f){
+ if(Array.isArray(f))return `<select>${f.map(o=>`<option>${o}</option>`).join('')}</select>`;
+ const type=f.endsWith('#')?'number':f.endsWith('@')?'date':'text',name=f.replace(/[#@]$/,'');
+ return `<input type="${type}" min="0" placeholder="${name}" aria-label="${name}" ${type=='date'?'':'required'}>`;
+}
+function row(k,x,i){
+ const [, , , f,check]=S[k];
+ let extra=[...x.v.slice(1),x.t].filter(Boolean).join(', ');
+ if(k=='study'&&x.due)extra+=x.due<=day()?', revise now':', next revision '+x.due;
+ return `<li class="${x.done?'done':''}">${check?`<input type="checkbox" aria-label="Done" data-a="tick" data-k="${k}" data-i="${i}" ${x.done?'checked':''}>`:''}<div><b>${esc((k=='health'?'Sleep, water, exercise: ':'')+(k=='health'?x.v.join(' / '):x.v[0]))}</b><small>${esc(k=='health'?x.t:extra)}</small></div>${k=='study'?`<button data-a="rev" data-k="${k}" data-i="${i}">Revised</button>`:''}<button data-a="del" data-k="${k}" data-i="${i}" aria-label="Delete">✕</button></li>`;
+}
+function dash(){
+ const T=db.targets??={tasks:20,revs:10,proj:5};
+ const days=[-6,-5,-4,-3,-2,-1,0].map(day),tasks=db.task||[],revs=db.revs||[];
+ const done=d=>tasks.filter(x=>x.done&&(x.dt||x.t)==d).length;
+ const rv=d=>revs.filter(r=>r==d).length;
+ const mins=d=>(db.time||[]).filter(x=>x.t==d).reduce((n,x)=>n+ +x.v[1],0);
+ const sum=f=>days.reduce((n,d)=>n+f(d),0);
+ const goal=db.goal||[];
+ const bar=(name,n,t,key)=>`<div><b>${name}: ${n} of ${t}</b> ${key?`<input type="number" min="1" value="${t}" data-t="${key}" aria-label="Target for ${name}" style="width:80px">`:''}<div class="bar"><i style="width:${Math.min(100,t?n/t*100:0)}%"></i></div></div>`;
+ const max=Math.max(1,...days.map(done),...days.map(rv));
+ const h=(db.health||[]).find(x=>x.t==day());
+ const best=days.reduce((a,b)=>done(b)>done(a)?b:a);
+ return `<section><h2>Targets</h2><p>Change a number to set your own target.</p>${bar('Tasks this week',sum(done),T.tasks,'tasks')}${bar('Revisions this week',sum(rv),T.revs,'revs')}${bar('Projects without AI',(db.proj||[]).length,T.proj,'proj')}${bar('Hackathon steps',goal.filter(x=>x.done).length,goal.length)}</section>
+ <section><h2>Today’s report</h2><p>${done(day())} tasks done, ${tasks.filter(x=>!x.done).length} pending, ${rv(day())} revisions, ${mins(day())} minutes logged.</p><p>${h?`Sleep ${esc(h.v[0])} h, water ${esc(h.v[1])} glasses, exercise ${esc(h.v[2])} min.`:'Health not logged today.'}</p></section>
+ <section><h2>Last 7 days</h2><p>Left bar: tasks done. Faded bar: revisions.</p><div class="chart">${days.map(d=>`<div><div style="display:flex;gap:2px;align-items:flex-end">${[done(d),rv(d)].map((n,i)=>`<div>${n}<i style="height:${n/max*120}px;opacity:${i?.45:1}"></i></div>`).join('')}</div>${new Date(d+'T00:00').toLocaleDateString('en',{weekday:'short'})}</div>`).join('')}</div>
+ <p>Week total: ${sum(done)} tasks, ${sum(rv)} revisions, ${sum(mins)} minutes logged. ${sum(done)?'Best day: '+best+'.':'Tick a task to start your chart.'}</p></section>`;
+}
+function companies(){
+ const c=['Google','Microsoft','Amazon','NVIDIA','Meta','Anthropic','OpenAI','TCS','Infosys','Reliance Jio'],col=['#1d4ed8','#047857','#b45309','#4d7c0f','#4338ca','#9a3412','#0f766e','#7e22ce','#0369a1','#be123c'];
+ return `<section><h2>Dream companies</h2><p>Pick one, read its AI and ML job listings, and add the skills they ask for.</p><div class="co">${c.map((n,i)=>`<span style="background:${col[i]}">${n}</span>`).join('')}</div></section>`;
+}
+function draw(){
+ $('nav').innerHTML=[...new Set(Object.values(S).map(s=>s[0])),'Dashboard'].map(t=>`<button data-tab="${t}" aria-current="${t==tab}">${({Today:'📝','Sem 4':'📚',Skills:'🤖',Health:'💪',Inspire:'🌟',Projects:'🛠️',Hackathon:'🏆',Dashboard:'📊'})[t]} ${t}</button>`).join('');
+ $('main').innerHTML=Object.entries(S).filter(([,s])=>s[0]==tab).map(([k,s])=>{
+  const a=db[k]||[];
+  let sum='';
+  if(s[4]&&a.length){const n=a.filter(x=>x.done).length;sum=`<progress max="${a.length}" value="${n}"></progress><p>${n} of ${a.length} done</p>`}
+  if(k=='time')sum=`<p>Today: ${a.filter(x=>x.t==day()).reduce((n,x)=>n+ +x.v[1],0)} minutes logged</p>`;
+  if(k=='proj')sum=`<div class="big">${a.length}</div><p>projects built by yourself</p>`;
+  return `<section><h2>${s[1]}</h2><p>${s[2]}</p><form data-k="${k}">${s[3].map(field).join('')}<button>Add</button></form>${sum}<ul>${a.map((x,i)=>row(k,x,i)).join('')||'<li>Nothing yet. Add your first entry above.</li>'}</ul></section>`;
+ }).join('')+(tab=='Today'?'<section><h2>Backup</h2><p>Data stays in this browser only.</p><button data-a="export">Download backup</button> <label>Restore <input type="file" id="file" accept=".json"></label></section>':'');
+ if(tab=='Dashboard')$('main').innerHTML=dash();
+ if(tab=='Today'||tab=='Skills')$('main').insertAdjacentHTML('beforeend',companies());
+ const due=(db.study||[]).filter(x=>x.due&&x.due<=day()).length;
+ $('count').textContent=`Goal: first in class. ${due} topic(s) to revise today.`;
+}
+let q=new Date().getDate();
+const quote=()=>$('quote').textContent=Q[q++%Q.length];
+$('quote').onclick=quote;$('quote').title='Click for another';quote();
+document.addEventListener('submit',e=>{
+ e.preventDefault();const k=e.target.dataset.k;
+ const v=[...e.target.querySelectorAll('input,select')].map(i=>i.value);
+ (db[k]??=[]).unshift({v,t:day()});save();draw();
+});
+document.addEventListener('click',e=>{
+ const d=e.target.dataset;
+ if(d.tab){tab=d.tab;draw();return}
+ if(d.a=='export'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='rankone-backup.json';a.click();return}
+ if(!d.k)return;
+ const x=db[d.k][d.i];
+ if(d.a=='tick'){x.done=e.target.checked;x.dt=x.done?day():null}
+ else if(d.a=='del'){if(!confirm('Delete this entry?'))return;db[d.k].splice(d.i,1)}
+ else if(d.a=='rev'){x.n=(x.n||0)+1;x.due=day([1,3,7,15][Math.min(x.n,4)-1]);x.v[2]='Learned';(db.revs??=[]).push(day())}
+ else return;
+ save();draw();
+});
+document.addEventListener('change',async e=>{
+ const k=e.target.dataset.t;
+ if(k){db.targets[k]=Math.max(1,+e.target.value||1);save();draw();return}
+ if(e.target.id!='file')return;
+ try{const o=JSON.parse(await e.target.files[0].text());if(confirm('Replace current data with this backup?')){db=o;save();draw()}}catch(err){alert('That file is not a valid backup.')}
+});
+draw();
+</script>
+</body>
+</html>
